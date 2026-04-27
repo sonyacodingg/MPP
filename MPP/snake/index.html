@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="audioBgm" src="audio/bgm.mp3" loop></audio>
+    <audio id="audioClick" src="audio/click.mp3"></audio>
+    <audio id="audioEat" src="audio/eat.wav"></audio>
+    <audio id="audioHit" src="audio/hit.wav"></audio>
+    <audio id="audioGameover" src="audio/gameover.m4a"></audio>
+
+    <div id="landing" class="card">
+        <h1>🐍 Snake Game</h1>
+        
+        <input type="text" id="playerName" placeholder="Masukkan nama pemain">
+        
+        <button onclick="startGame()">Mulai Game</button>
+
+        <h3>📊 Riwayat Skor</h3>
+        <ul id="scoreHistory"></ul>
+
+        <button class="danger" onclick="resetHistory()">🗑️ Reset Riwayat</button>
+    </div>
+
+    <div id="gamePage" style="display:none; text-align: center;">
+        <div class="stats">
+            <p>Player: <b id="playerLabel"></b></p>
+            <p>Skor: <span id="score">0</span></p>
+        </div>
+
+        <canvas id="gameCanvas" width="300" height="300"></canvas>
+
+        <div class="controls bottom-circle">
+            <button onclick="setDirection('UP')">▲</button>
+            <div class="side-btns">
+                <button onclick="setDirection('LEFT')">◀</button>
+                <button onclick="setDirection('RIGHT')">▶</button>
+            </div>
+            <button onclick="setDirection('DOWN')">▼</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
